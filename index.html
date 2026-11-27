@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#153d34">
+<title>KALAHUNI.ID — Hunian Terawat</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#183d35;--forest:#153d34;--sage:#dfeae3;--lime:#cde7a7;--bg:#f4f5ef;--paper:#fff;--muted:#6f7d77;--line:#e8ebe6;--text:#263b34;--btn:#183d35;--btnt:#fff;--field:#fbfcfa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--ink:#e3f0e8;--sage:#223a31;--bg:#0f1b17;--paper:#16251f;--muted:#93a59c;--line:#243a31;--text:#d7e4dd;--btn:#cde7a7;--btnt:#153d34;--field:#1b2d26}}
+*{box-sizing:border-box}html,body{height:auto}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,.mf{font-family:Manrope,'DM Sans',sans-serif}
+.shell{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+.side{position:sticky;top:0;height:100vh;padding:28px 17px;background:var(--forest);color:#fff;display:flex;flex-direction:column}
+.brand{display:flex;gap:11px;align-items:center;padding:0 8px 34px}
+.brand-logo{width:46px;height:46px;border-radius:13px;background:#f4f5ef;display:grid;place-items:center;flex:none}
+.brand strong{font:800 16px Manrope,sans-serif}.brand small{display:block;color:#bfd0c5;font-size:10px;margin-top:3px}
+.label{font-size:9px;letter-spacing:1.4px;color:#91aaa0;padding:0 12px 8px}
+.nav{display:grid;gap:6px}.nav button{display:flex;gap:11px;align-items:center;padding:12px;border:0;border-radius:10px;background:transparent;color:#d4e0da;text-align:left;font-size:13px;transition:.15s}
+.nav button.on,.nav button:hover{background:#ffffff1c;color:#fff}.nav .ic{width:20px;text-align:center}
+.foot{margin-top:auto;border-top:1px solid #ffffff22;padding:16px 10px 0;color:#bdcec5;font-size:11px;line-height:1.6}.foot b{color:#fff}
+main{padding:28px clamp(18px,4vw,48px) 50px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px;flex-wrap:wrap}
+.date{font-size:12px;color:var(--muted)}h1{font-size:clamp(21px,3vw,27px);color:var(--ink);margin:5px 0 0}
+.acc{display:flex;gap:10px;align-items:center}.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--lime);font-weight:800;color:#153d34;flex:none}
+.acc b{font-size:12px}.acc small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.out{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:9px;padding:8px 11px;font-size:11px;font-weight:700}
+.hero{padding:26px 28px;border-radius:20px;background:linear-gradient(115deg,#153d34,#315c49);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.hero h2{font-size:21px;margin:0 0 7px}.hero p{font-size:12px;color:#d0ddd5;margin:0}.hero i{font-size:44px;font-style:normal}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0 6px}
+.card,.stat{background:var(--paper);border:1px solid var(--line);border-radius:15px}.stat{padding:16px}.stat span{font-size:11px;color:var(--muted)}
+.stat strong{display:block;margin-top:8px;font:800 20px Manrope,sans-serif;color:var(--ink)}.stat small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.head{display:flex;justify-content:space-between;align-items:center;margin:24px 0 11px}.head h2{font-size:16px;color:var(--ink);margin:0}.head small{color:var(--muted);font-size:11px}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.card{padding:18px}
+.ct{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.ct h3{margin:0;font-size:14px;color:var(--ink)}
+.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--btn);color:var(--btnt);font-size:11px;font-weight:700;transition:.15s}.btn:disabled{opacity:.6;cursor:not-allowed}.btn.l{background:var(--sage);color:var(--ink)}
+.badge{display:inline-block;padding:6px 9px;border-radius:20px;font-size:9px;font-weight:800;background:#fff2da;color:#9a702f;white-space:nowrap}.badge.ok{background:#e8f3ea;color:#39704a}.badge.red{background:#fae9e6;color:#b44f48}
+.amt{font:800 26px Manrope,sans-serif;color:var(--ink);margin:4px 0}.mut{color:var(--muted);font-size:11px;line-height:1.6}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}.row:first-of-type{border-top:0}
+.rl{display:flex;align-items:center;gap:10px;min-width:0;flex:1}.ri{width:36px;height:36px;flex:none;border-radius:11px;background:var(--sage);display:grid;place-items:center}
+.rt{font-size:12px;font-weight:700}.rs{font-size:10px;color:var(--muted);margin-top:4px}.ra{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chk{width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--muted);display:grid;place-items:center}.chk.d{background:#5b8068;border-color:#5b8068;color:#fff}
+select,input,textarea{border:1px solid var(--line);border-radius:9px;background:var(--field);padding:9px 10px;outline:none;width:100%}select{font-size:11px;width:auto}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fl{display:grid;gap:6px}.fl.f{grid-column:1/-1}.fl label{font-size:11px;font-weight:700;color:var(--muted)}textarea{min-height:80px;resize:vertical}
+.flt{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.flt button{border:1px solid var(--line);border-radius:20px;background:var(--paper);padding:7px 11px;font-size:10px;color:var(--muted)}.flt button.on{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal div{min-height:54px;border:1px solid var(--line);border-radius:9px;padding:6px;font-size:11px}.cal .w{min-height:0;border:0;text-align:center;font-size:10px;color:var(--muted)}.cal .t{background:#edf5e7;border-color:#cfdfc0;color:#183d35;font-weight:700}.cal .n{box-shadow:inset 0 0 0 2px #8da98e}.cal .e{border:0}
+.note{font-size:11px;color:var(--muted);line-height:1.6;padding:11px;border-radius:10px;background:var(--bg)}
+.qr{margin:12px auto;width:160px;height:160px;border-radius:16px;background:repeating-linear-gradient(45deg,#1d4439 0 8px,#fff 8px 16px);border:10px solid #fff;box-shadow:0 0 0 1px var(--line)}
+a.btn{text-decoration:none;display:inline-block}.wa{background:#dff3e3!important;color:#1d6b3a!important}
+.ph{width:44px;height:44px;border-radius:9px;object-fit:cover;cursor:pointer;border:1px solid var(--line);flex:none}.lb{position:fixed;inset:0;background:#000c;display:grid;place-items:center;z-index:60;cursor:zoom-out}.lb img{max-width:92vw;max-height:88vh;border-radius:12px}.fp{display:flex;gap:10px;align-items:center}
+.toast{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));padding:11px 15px;border-radius:10px;background:#153d34;color:#fff;font-size:12px;opacity:0;transform:translateY(8px);transition:.2s;z-index:50;pointer-events:none}.toast.on{opacity:1;transform:none}
+.loader{min-height:100vh;display:grid;place-items:center;font-size:13px;color:var(--muted)}
+.sync-btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:9px;padding:8px 11px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+
+/* Login & Register */
+.lg{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr}
+.lgl{background:linear-gradient(150deg,#153d34,#2f5a47);color:#fff;padding:48px clamp(24px,5vw,64px);display:flex;flex-direction:column;justify-content:space-between}
+.lgl-logo{width:84px;height:84px;border-radius:22px;background:#f4f5ef;display:grid;place-items:center}
+.lgl h2{font-size:clamp(26px,3.4vw,38px);line-height:1.2;margin:22px 0 12px}.lgl p{color:#cfdcd4;font-size:14px;line-height:1.7;max-width:420px}
+.lgl ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:13px;color:#dbe7e0}
+.lgr{display:grid;place-items:center;padding:32px 22px}.box{width:100%;max-width:400px}.box h1{font-size:24px;margin:0 0 6px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:12px;background:var(--sage);margin:18px 0}.tabs button{border:0;border-radius:9px;padding:10px;background:transparent;font-size:12px;font-weight:700;color:var(--ink)}.tabs button.on{background:var(--paper);box-shadow:0 2px 8px #0001}
+.box form{display:grid;gap:13px}.box .btn{padding:13px;font-size:13px}.err{color:#b44f48;font-size:12px;min-height:16px}
+.sw-mode{margin-top:16px;text-align:center;font-size:12px;color:var(--muted)}
+.sw-mode button{border:0;background:none;color:var(--ink);font-weight:700;text-decoration:underline;padding:0 4px}
+
+@media(max-width:900px){
+  .shell{grid-template-columns:70px 1fr}.side{padding:20px 8px}.brand{justify-content:center;padding:0 0 26px}
+  .brand div,.label,.nt,.foot{display:none}.nav button{justify-content:center;padding:13px 7px}
+  .lg{grid-template-columns:1fr}.lgl{padding:28px 24px}.lgl ul{display:none}.lgl h2{margin-top:14px}
+}
+@media(max-width:620px){
+  .shell{display:block;padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+  .side{position:fixed;z-index:5;top:auto;bottom:0;width:100%;height:calc(64px + env(safe-area-inset-bottom,0px));padding:5px 5px calc(5px + env(safe-area-inset-bottom,0px))}
+  .brand,.label{display:none}.nav{grid-template-columns:repeat(4,1fr);height:100%}.nav button{display:grid;justify-items:center;gap:1px;padding:4px;font-size:9px}.nt{display:block!important}
+  main{padding:17px 13px 25px}.acc>div:nth-child(3){display:none}.grid,.fg{grid-template-columns:1fr}.fl.f{grid-column:auto}
+  .hero{padding:20px}.hero h2{font-size:17px}.cal div{min-height:42px;font-size:9px;padding:4px}
+}
+</style>
+</head>
+<body>
+<div id="app"><div class="loader">Memuat aplikasi KALAHUNI.ID...</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// =========================================================================
+// TEMPELKAN URL WEB APP GOOGLE APPS SCRIPT ANDA DI BAWAH INI
+// Contoh: "https://script.google.com/macros/s/AKfycbx.../exec"
+// =========================================================================
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwuiqV4K7CNYC6rTn4nV3_owBtb6xOIq_nvU2wqxu51JNxYTCw1LkKFfIR_DEs-jaFz9g/exec";
+
+// Logo vektor SVG sesuai desain logo KALAHUNI.ID
+const LOGO_SVG = (size = 28) => `
+<svg width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M47 52C48 45 48 39 45 34C47 36 49 38 49.5 41C51 35 55 31 59 30C59 35 56 40 50.5 42.5C50 46 49.5 49 49 52H47Z" fill="#b8dd97"/>
+  <path d="M22 45L50 23L78 45" stroke="#153d34" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M35 42V61C37.5 57.5 40 54.5 42.5 52V36.5L35 42Z" fill="#153d34"/>
+  <path d="M62 39.5L42.5 56.5C37.5 61 35 65.5 35 72V79H39C41.5 79 43 77.5 43 75V67C43 64.5 44.5 62.5 47 60.5L63.5 79H71C72 79 72.5 78 71.5 77L53 56L67 43.5C68 42.5 68 41.5 67 40.5L64.5 38.5C63.8 38 62.8 38.8 62 39.5Z" fill="#153d34"/>
+</svg>`;
+
+// State Aplikasi & Database Google Spreadsheet
+let isReady = false;
+let allUsers = {};     // Data dari Sheet 'Users'
+let allTickets = [];   // Data dari Sheet 'Tickets'
+let piketState = {};   // Data dari Sheet 'Piket'
+
+let U = null;          // User yang sedang login
+let V = null;          // Halaman aktif
+let authMode = 'login';// 'login' atau 'register'
+let role = 'penghuni'; // 'penghuni' atau 'pengelola'
+let flt = 'all';       // Filter tiket
+let err = '';          // Pesan error form
+let busy = false;      // Status loading submit
+
+// Helper Utilitas
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bc = s => s === 'Selesai' || s === 'Sudah dibayar' ? 'ok' : s === 'Dilaporkan' || s === 'Belum bayar' ? 'red' : '';
+const badge = s => `<span class="badge ${bc(s)}">${esc(s)}</span>`;
+
+function toast(m) {
+  const t = $('#toast');
+  if (!t) return;
+  t.textContent = m;
+  t.classList.add('on');
+  clearTimeout(toast.h);
+  toast.h = setTimeout(() => t.classList.remove('on'), 2600);
+}
+
+const greet = () => {
+  const h = new Date().getHours();
+  return h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam';
+};
+
+const NAV = {
+  penghuni: [
+    ['beranda', '⌂', 'Beranda'],
+    ['tagihan', '▣', 'Tagihan'],
+    ['piket', '✓', 'Jadwal Piket'],
+    ['laporan', '⚒', 'Laporan']
+  ],
+  pengelola: [
+    ['ringkasan', '⌂', 'Ringkasan'],
+    ['laporan', '⚒', 'Laporan fasilitas'],
+    ['pembayaran', '▣', 'Pembayaran'],
+    ['penghuni', '♙', 'Penghuni']
+  ]
+};
+
+const TITLE = {
+  tagihan: 'Pembayaran',
+  piket: 'Jadwal Piket',
+  laporan: 'Laporan fasilitas',
+  pembayaran: 'Pembayaran penghuni',
+  penghuni: 'Daftar penghuni'
+};
+
+function formatWaPhone(phone) {
+  let clean = String(phone || '').replace(/\D/g, '');
+  if (clean.startsWith('0')) clean = '62' + clean.slice(1);
+  return clean || '6281200000000';
+}
+
+const waMsg = {
+  bayar: r => `Halo ${r.name}, ini pengingat dari pengelola kos: tagihan sewa ${r.room} bulan November 2026 sebesar Rp850.000, jatuh tempo 25 November. Mohon segera dibayar ya. Terima kasih 🙏`,
+  piket: r => `Halo ${r.name}, pengingat jadwal piket: Jumat 27 November membersihkan dapur dan Minggu 29 November membuang sampah. Terima kasih sudah menjaga kebersihan bersama 🌿`
+};
+
+const waBtn = (phone, msg, label) => `<a class="btn l wa" href="https://wa.me/${formatWaPhone(phone)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${label}</a>`;
+
+const getResidents = () => Object.values(allUsers).filter(u => u.role === 'penghuni').sort((a, b) => (a.room || '').localeCompare(b.room || ''));
+const getManagerPhone = () => {
+  const mgr = Object.values(allUsers).find(u => u.role === 'pengelola');
+  return mgr ? mgr.phone : '6281234560000';
+};
+const myT = () => allTickets.filter(t => t.who === U.username);
+const paidN = () => getResidents().filter(r => r.paidStatus === 'Sudah dibayar').length;
+
+// Kompresi gambar untuk bukti foto laporan
+const shrink = f => new Promise(r => {
+  const i = new Image(), u = URL.createObjectURL(f);
+  i.onload = () => {
+    const s = Math.min(1, 450 / Math.max(i.width, i.height));
+    const c = document.createElement('canvas');
+    c.width = i.width * s;
+    c.height = i.height * s;
+    c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(u);
+    r(c.toDataURL('image/jpeg', 0.55));
+  };
+  i.onerror = () => r(null);
+  i.src = u;
+});
+
+// Tampilan Halaman Login & Daftar Akun
+function authView() {
+  const isReg = authMode === 'register';
+  const isConfigured = APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('https://script.google.com/');
+  return `
+  <div class="lg">
+    <section class="lgl">
+      <div>
+        <div class="lgl-logo">${LOGO_SVG(46)}</div>
+        <h2>Setiap Kala Terjaga,<br>Setiap Huni Terawat.</h2>
+        <p>Satu tempat untuk tagihan, jadwal piket, dan laporan fasilitas kos, bagi penghuni maupun pengelola.</p>
+      </div>
+      <ul>
+        <li>▣ Pantau tagihan dan status pembayaran secara real-time</li>
+        <li>✓ Jadwal piket bersama yang tertata</li>
+        <li>⚒ Laporan kerusakan langsung tersimpan ke database pengelola</li>
+      </ul>
+    </section>
+    <section class="lgr">
+      <div class="box">
+        <h1>${isReg ? 'Daftar Akun Baru' : 'Masuk ke KALAHUNI.ID'}</h1>
+        <div class="mut">${isReg ? 'Lengkapi data diri Anda untuk membuat akun kos.' : 'Pilih peran Anda lalu masuk dengan akun yang terdaftar.'}</div>
+        
+        ${!isConfigured ? `
+          <div class="note" style="margin-top:14px;border:1px solid #e2b857;background:#fff8e6;color:#7a5612">
+            <b>Info Koneksi:</b> URL Google Apps Script belum dipasang di <code>index.html</code> (saat ini berjalan dalam mode penyimpanan lokal sementara).
+          </div>
+        ` : ''}
+
+        <div class="tabs">
+          <button type="button" class="${role === 'penghuni' ? 'on' : ''}" data-a="role" data-v="penghuni">Penghuni</button>
+          <button type="button" class="${role === 'pengelola' ? 'on' : ''}" data-a="role" data-v="pengelola">Pengelola</button>
+        </div>
+
+        <form id="${isReg ? 'rf-auth' : 'lf'}">
+          ${isReg ? `
+            <div class="fl">
+              <label for="reg-name">Nama lengkap</label>
+              <input id="reg-name" placeholder="Contoh: Budi Santoso" required>
+            </div>
+            <div class="fg">
+              <div class="fl">
+                <label for="reg-room">${role === 'penghuni' ? 'Nomor Kamar' : 'Nama Kos'}</label>
+                <input id="reg-room" placeholder="${role === 'penghuni' ? 'Kamar 01' : 'Melati Residence'}" required>
+              </div>
+              <div class="fl">
+                <label for="reg-phone">Nomor WhatsApp</label>
+                <input id="reg-phone" type="tel" placeholder="08123456789" required>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="fl">
+            <label for="u">Nama pengguna (Username)</label>
+            <input id="u" autocomplete="username" placeholder="Huruf kecil tanpa spasi" required>
+          </div>
+          <div class="fl">
+            <label for="p">Kata sandi</label>
+            <input id="p" type="password" autocomplete="${isReg ? 'new-password' : 'current-password'}" placeholder="Minimal 6 karakter" required>
+          </div>
+
+          <div class="err" id="err">${esc(err)}</div>
+          <button class="btn" type="submit" ${busy ? 'disabled' : ''}>
+            ${busy ? 'Memproses...' : (isReg ? `Daftar sebagai ${role}` : `Masuk sebagai ${role}`)}
+          </button>
+        </form>
+
+        <div class="sw-mode">
+          ${isReg 
+            ? `Sudah punya akun? <button type="button" data-a="mode" data-v="login">Masuk di sini</button>` 
+            : `Belum memiliki akun? <button type="button" data-a="mode" data-v="register">Daftar sekarang</button>`}
+        </div>
+      </div>
+    </section>
+  </div>`;
+}
+
+function stat(a, b, c) {
+  return `<article class="stat"><span>${a}</span><strong>${b}</strong>${c ? `<small>${c}</small>` : ''}</article>`;
+}
+
+function ticketRow(t, adm) {
+  const resident = allUsers[t.who];
+  const phone = resident ? resident.phone : '081200000000';
+  return `
+  <div class="row" data-st="${esc(t.st)}">
+    <div class="rl">
+      <div class="ri">${t.ic}</div>
+      <div>
+        <div class="rt">${esc(t.t)}</div>
+        <div class="rs">${esc(t.loc)} · ${adm ? esc(t.wn) + ' · ' : ''}${esc(t.d)} · #${esc(t.id)}</div>
+      </div>
+    </div>
+    <div class="ra">
+      ${t.img ? `<img class="ph" src="${t.img}" data-a="zoom" alt="Bukti foto">` : ''}
+      ${badge(t.st)}
+      ${adm ? `
+        <select data-a="st" data-id="${esc(t.id)}" aria-label="Ubah status">
+          ${['Dilaporkan','Diproses','Selesai'].map(s => `<option ${s === t.st ? 'selected' : ''}>${s}</option>`).join('')}
+        </select>
+        ${waBtn(phone, `Halo ${t.wn}, laporan #${t.id} (${t.t}) kini berstatus ${t.st}. Terima kasih. Pengelola Melati Residence`, '💬 WA')}
+      ` : ''}
+    </div>
+  </div>`;
+}
+
+function cal() {
+  const n = new Date();
+  const tk = {13:'Dapur', 20:'Sampah', 27:'Dapur', 29:'Sampah'};
+  const td = n.getFullYear() === 2026 && n.getMonth() === 10 ? n.getDate() : 0;
+  let h = ['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(d => `<div class="w">${d}</div>`).join('') + '<div class="e"></div>'.repeat(6);
+  for (let i = 1; i <= 30; i++) {
+    h += `<div class="${tk[i] ? 't ' : ''}${i === td ? 'n' : ''}">${i}${tk[i] ? '<br>' + tk[i] : ''}</div>`;
+  }
+  return h;
+}
+
+const TASKS = [
+  {k:'p27', ic:'🍳', t:'Bersihkan dapur bersama', s:'Jumat · 27 November'},
+  {k:'p29', ic:'🗑️', t:'Buang sampah', s:'Minggu · 29 November'}
+];
+
+const tasks = () => TASKS.map(x => `
+  <div class="row">
+    <div class="rl">
+      <div class="ri">${x.ic}</div>
+      <div><div class="rt">${x.t}</div><div class="rs">${x.s}</div></div>
+    </div>
+    <button class="chk ${piketState[x.k] ? 'd' : ''}" data-a="pk" data-k="${x.k}" aria-label="Tandai selesai">✓</button>
+  </div>`).join('');
+
+function payCard() {
+  const currentUser = allUsers[U.username] || U;
+  const s = currentUser.paidStatus || 'Belum bayar';
+  return `
+  <article class="card">
+    <div class="ct">
+      <h3>Sewa kamar · November 2026</h3>
+      ${badge(s === 'Menunggu' ? 'Menunggu konfirmasi' : s)}
+    </div>
+    <div class="mut">Nominal tagihan</div>
+    <div class="amt">Rp850.000</div>
+    <div class="mut">Jatuh tempo 25 November 2026</div>
+    <div style="margin-top:14px">
+      ${s === 'Belum bayar' 
+        ? '<button class="btn" data-a="qris">Bayar via QRIS</button>' 
+        : s === 'Menunggu' 
+          ? `<div class="note">Pembayaran Anda menunggu konfirmasi pengelola.</div>
+             <div style="margin-top:10px">${waBtn(getManagerPhone(), `Halo Pengelola, saya ${currentUser.first} (${currentUser.room}) sudah membayar sewa November 2026 sebesar Rp850.000. Mohon dikonfirmasi ya. Terima kasih 🙏`, '💬 Konfirmasi ke pengelola')}</div>` 
+          : '<div class="note">Tagihan bulan ini sudah lunas. Terima kasih!</div>'}
+    </div>
+  </article>`;
+}
+
+function view() {
+  const currentUser = allUsers[U.username] || U;
+  if (currentUser.role === 'penghuni') {
+    const s = currentUser.paidStatus || 'Belum bayar';
+    const open = myT().filter(t => t.st !== 'Selesai').length;
+    const hist = currentUser.hist || [];
+
+    if (V === 'beranda') {
+      return `
+      <div class="hero">
+        <div><h2>Nyaman tinggal, mudah mengelola.</h2><p>Satu ruang untuk tagihan, piket, dan laporan fasilitas kos.</p></div>
+        <i>🏡</i>
+      </div>
+      <div class="stats">
+        ${stat('Tagihan bulan ini', s === 'Sudah dibayar' ? 'Lunas' : s === 'Menunggu' ? 'Menunggu' : 'Belum lunas', 'Jatuh tempo 25 November')}
+        ${stat('Piket berikutnya', '27 Nov', 'Membersihkan dapur')}
+        ${stat('Laporan aktif', open + ' tiket', 'Menunggu pembaruan pengelola')}
+      </div>
+      <div class="head"><h2>Ringkasan hari ini</h2></div>
+      <div class="grid">
+        ${payCard()}
+        <article class="card"><div class="ct"><h3>Tugas terdekat</h3><span class="badge ok">Minggu ini</span></div>${tasks()}</article>
+      </div>`;
+    }
+
+    if (V === 'tagihan') {
+      return `
+      <div class="grid">
+        ${payCard()}
+        <article class="card" id="qr" hidden>
+          <div class="ct"><h3>Pembayaran QRIS</h3><span class="badge ok">KALAHUNI Pay</span></div>
+          <div style="text-align:center">
+            <div class="qr" role="img" aria-label="Kode QR Pembayaran"></div>
+            <p class="mut">Pindai kode QR di atas menggunakan aplikasi e-wallet atau mobile banking Anda, lalu klik tombol konfirmasi di bawah.</p>
+            <button class="btn l" data-a="paid">Saya Sudah Membayar</button>
+          </div>
+        </article>
+      </div>
+      <div class="head"><h2>Riwayat pembayaran</h2></div>
+      <article class="card">
+        ${hist.length ? hist.map(h => `<div class="row"><div><div class="rt">${esc(h.m)}</div><div class="rs">${esc(h.s)}</div></div>${badge('Sudah dibayar')}</div>`).join('') : '<div class="mut">Belum ada riwayat pembayaran sebelumnya.</div>'}
+      </article>`;
+    }
+
+    if (V === 'piket') {
+      return `
+      <article class="card">
+        <div class="ct"><div><h3>November 2026</h3><div class="mut">Kalender tugas bersama penghuni</div></div></div>
+        <div class="cal">${cal()}</div>
+      </article>
+      <div class="head"><h2>Tugas Anda</h2></div>
+      <article class="card">${tasks()}</article>`;
+    }
+
+    return `
+    <article class="card">
+      <div class="ct"><h3>Buat laporan kerusakan</h3><span class="mut">Diteruskan ke pengelola</span></div>
+      <form id="rf">
+        <div class="fg">
+          <div class="fl">
+            <label for="fa">Fasilitas</label>
+            <select id="fa" required style="width:100%">
+              <option value="">Pilih fasilitas</option>
+              <option>AC</option>
+              <option>Listrik</option>
+              <option>Air / Keran</option>
+              <option>Wi-Fi</option>
+              <option>Pintu / Kunci</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+          <div class="fl">
+            <label for="lo">Lokasi</label>
+            <input id="lo" required value="${esc(currentUser.room || '')}" placeholder="Contoh: Kamar 07">
+          </div>
+          <div class="fl f">
+            <label for="ds">Keterangan</label>
+            <textarea id="ds" required placeholder="Jelaskan kerusakan atau masalah..."></textarea>
+          </div>
+          <div class="fl f">
+            <label for="ph">Foto bukti (opsional)</label>
+            <input id="ph" type="file" accept="image/*">
+            <div class="fp"><img id="pv" class="ph" alt="" hidden><span class="mut" id="pn">Foto kerusakan membantu pengelola menindaklanjuti lebih cepat.</span></div>
+          </div>
+        </div>
+        <div style="margin-top:12px"><button class="btn" type="submit" ${busy ? 'disabled' : ''}>${busy ? 'Mengirim...' : 'Kirim laporan'}</button></div>
+      </form>
+    </article>
+    <div class="head"><h2>Status laporan</h2></div>
+    <article class="card">${myT().map(t => ticketRow(t)).join('') || '<div class="mut">Belum ada laporan yang dibuat.</div>'}</article>`;
+  }
+
+  // Tampilan Panel Pengelola
+  const residents = getResidents();
+  const totalRes = residents.length;
+  const paidCount = paidN();
+  const open = allTickets.filter(t => t.st !== 'Selesai').length;
+  const wait = residents.filter(r => r.paidStatus === 'Menunggu').length + allTickets.filter(t => t.st === 'Dilaporkan').length;
+
+  if (V === 'ringkasan') {
+    return `
+    <div class="hero">
+      <div><h2>Semua urusan kos, lebih tertata.</h2><p>Pantau laporan fasilitas, pembayaran, dan penghuni dari satu tempat.</p></div>
+      <i>🏡</i>
+    </div>
+    <div class="stats">
+      ${stat('Penghuni terdaftar', totalRes + ' orang')}
+      ${stat('Sudah bayar', paidCount + ' / ' + totalRes)}
+      ${stat('Laporan aktif', open)}
+      ${stat('Perlu ditinjau', wait)}
+    </div>
+    <div class="head"><h2>Perlu perhatian</h2></div>
+    <div class="grid">
+      <article class="card">
+        <div class="ct"><h3>Laporan terbaru</h3><button class="btn l" data-a="go" data-v="laporan">Semua laporan</button></div>
+        ${allTickets.slice(0, 3).map(t => ticketRow(t, 1).replace(/<select.*?<\/select>/, '')).join('') || '<div class="mut">Belum ada laporan masuk.</div>'}
+      </article>
+      <article class="card">
+        <div class="ct"><h3>Ringkasan pembayaran</h3><button class="btn l" data-a="go" data-v="pembayaran">Lihat</button></div>
+        <div class="rl">
+          <div class="av">✓</div>
+          <div>
+            <div class="rt">${paidCount} penghuni sudah bayar</div>
+            <div class="rs">${Math.max(0, totalRes - paidCount)} pembayaran belum tercatat lunas</div>
+          </div>
+        </div>
+        <div class="note" style="margin-top:14px">Semua perubahan status pembayaran dan laporan fasilitas langsung tersimpan ke Google Spreadsheet Anda.</div>
+      </article>
+    </div>`;
+  }
+
+  if (V === 'laporan') {
+    return `
+    <article class="card">
+      <div class="flt">
+        ${['all','Dilaporkan','Diproses','Selesai'].map(f => `<button class="${f === flt ? 'on' : ''}" data-a="flt" data-v="${f}">${f === 'all' ? 'Semua' : f}</button>`).join('')}
+      </div>
+      ${allTickets.filter(t => flt === 'all' || t.st === flt).map(t => ticketRow(t, 1)).join('') || '<div class="mut">Tidak ada laporan fasilitas.</div>'}
+    </article>`;
+  }
+
+  if (V === 'pembayaran') {
+    return `
+    <article class="card">
+      ${residents.length ? residents.map(r => {
+        const s = r.paidStatus || 'Belum bayar';
+        return `
+        <div class="row">
+          <div class="rl">
+            <div class="av" style="width:32px;height:32px;font-size:11px">${esc((r.name || 'P')[0])}</div>
+            <div>
+              <div class="rt">${esc(r.name)} · ${esc(r.room)}</div>
+              <div class="rs">Tagihan sewa November · Rp850.000</div>
+            </div>
+          </div>
+          <div class="ra">
+            ${badge(s === 'Menunggu' ? 'Menunggu konfirmasi' : s)}
+            ${s !== 'Sudah dibayar' ? `<button class="btn l" data-a="lunas" data-k="${esc(r.username)}">Tandai lunas</button>` + waBtn(r.phone, waMsg.bayar(r), '🔔 Ingatkan') : ''}
+          </div>
+        </div>`;
+      }).join('') : '<div class="mut">Belum ada penghuni yang mendaftar akun.</div>'}
+    </article>`;
+  }
+
+  return `
+  <article class="card">
+    ${residents.length ? residents.map(r => `
+      <div class="row">
+        <div class="rl">
+          <div class="av" style="width:32px;height:32px;font-size:11px">${esc((r.name || 'P')[0])}</div>
+          <div>
+            <div class="rt">${esc(r.name)}</div>
+            <div class="rs">${esc(r.room)} · ${esc(r.phone || '-')}</div>
+          </div>
+        </div>
+        <div class="ra">
+          <span class="badge ok">Aktif</span>
+          ${waBtn(r.phone, waMsg.piket(r), '🔔 Piket')}
+        </div>
+      </div>`).join('') : '<div class="mut">Belum ada penghuni terdaftar.</div>'}
+  </article>`;
+}
+
+function render() {
+  if (!isReady) return;
+  if (!U || !allUsers[U.username]) {
+    $('#app').innerHTML = authView();
+    return;
+  }
+
+  const currentUser = allUsers[U.username];
+  const nav = NAV[currentUser.role];
+  if (!nav.some(n => n[0] === V)) V = nav[0][0];
+
+  const dt = new Intl.DateTimeFormat('id-ID', {weekday:'long', day:'numeric', month:'long', year:'numeric'}).format(new Date());
+  const ttl = V === nav[0][0]
+    ? (currentUser.role === 'penghuni' ? greet() + ', ' + currentUser.first + ' 👋' : 'Selamat datang, ' + currentUser.first + ' 👋')
+    : TITLE[V];
+
+  $('#app').innerHTML = `
+  <div class="shell">
+    <aside class="side">
+      <div class="brand">
+        <div class="brand-logo">${LOGO_SVG(28)}</div>
+        <div>
+          <strong>KALAHUNI.ID</strong>
+          <small>${currentUser.role === 'penghuni' ? 'Portal penghuni' : 'Panel pengelola kos'}</small>
+        </div>
+      </div>
+      <div class="label">${currentUser.role === 'penghuni' ? 'MENU UTAMA' : 'PENGELOLAAN'}</div>
+      <nav class="nav">
+        ${nav.map(n => `<button class="${n[0] === V ? 'on' : ''}" data-a="go" data-v="${n[0]}"><span class="ic">${n[1]}</span><span class="nt">${n[2]}</span></button>`).join('')}
+      </nav>
+      <div class="foot"><b>Melati Residence</b><br>Setiap Kala Terjaga, Setiap Huni Terawat.</div>
+    </aside>
+    <main>
+      <header class="top">
+        <div><div class="date">${dt}</div><h1>${esc(ttl)}</h1></div>
+        <div class="acc">
+          <button class="sync-btn" data-a="sync" title="Ambil data terbaru dari Spreadsheet">↻ Segarkan</button>
+          <div class="av">${esc((currentUser.first || 'U')[0])}</div>
+          <div><b>${esc(currentUser.name)}</b><small>${esc(currentUser.sub)}</small></div>
+          <button class="out" data-a="out">Keluar</button>
+        </div>
+      </header>
+      ${view()}
+    </main>
+  </div>`;
+}
+
+// =========================================================================
+// FUNGSI KONEKSI KE GOOGLE SPREADSHEET (APPS SCRIPT)
+// =========================================================================
+const CACHE_KEY = 'kalahuni_sheets_cache_v1';
+
+function saveLocalCache() {
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ users: allUsers, tickets: allTickets, piket: piketState }));
+  } catch (e) {}
+}
+
+function loadLocalCache() {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      allUsers = parsed.users || {};
+      allTickets = parsed.tickets || [];
+      piketState = parsed.piket || {};
+    }
+  } catch (e) {}
+}
+
+// Mengambil data dari Google Spreadsheet (GET)
+async function fetchDatabase(showToast = false) {
+  loadLocalCache();
+  const savedUsername = sessionStorage.getItem('kh_active_user');
+  if (!U && savedUsername && allUsers[savedUsername]) {
+    U = allUsers[savedUsername];
+  }
+
+  if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith('https://script.google.com/')) {
+    isReady = true;
+    render();
+    return;
+  }
+
+  try {
+    const res = await fetch(APPS_SCRIPT_URL + '?t=' + Date.now());
+    const data = await res.json();
+    if (data.status === 'ok') {
+      allUsers = data.users || {};
+      allTickets = data.tickets || [];
+      piketState = data.piket || {};
+      saveLocalCache();
+
+      if (!U && savedUsername && allUsers[savedUsername]) {
+        U = allUsers[savedUsername];
+      }
+      if (showToast) toast('Data berhasil disinkronkan dengan Spreadsheet');
+    }
+  } catch (e) {
+    console.error('Gagal mengambil data dari Spreadsheet:', e);
+    if (showToast) toast('Gagal menyegarkan data. Periksa koneksi internet.');
+  } finally {
+    isReady = true;
+    render();
+  }
+}
+
+// Mengirim perubahan data ke Google Spreadsheet (POST)
+async function postToDatabase(payload) {
+  if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith('https://script.google.com/')) {
+    saveLocalCache();
+    return { status: 'ok', offline: true };
+  }
+  const res = await fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  });
+  return await res.json();
+}
+
+// Event Listener Klik
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-a]');
+  if (!b) return;
+  const a = b.dataset.a, v = b.dataset.v;
+
+  if (a === 'role') { role = v; err = ''; render(); }
+  else if (a === 'mode') { authMode = v; err = ''; render(); }
+  else if (a === 'sync') { toast('Menyegarkan data...'); await fetchDatabase(true); }
+  else if (a === 'zoom') {
+    const d = document.createElement('div');
+    d.className = 'lb';
+    d.innerHTML = `<img src="${b.src}" alt="Bukti foto">`;
+    d.onclick = () => d.remove();
+    document.body.appendChild(d);
+  }
+  else if (a === 'go') { V = v; render(); window.scrollTo(0, 0); }
+  else if (a === 'out') {
+    U = null; V = null;
+    try { sessionStorage.removeItem('kh_active_user'); } catch (x) {}
+    render();
+  }
+  else if (a === 'flt') { flt = v; render(); }
+  else if (a === 'pk') {
+    const key = b.dataset.k;
+    const newVal = !piketState[key];
+    piketState[key] = newVal;
+    saveLocalCache();
+    render();
+    toast(newVal ? 'Piket ditandai selesai' : 'Status piket dikembalikan');
+    try {
+      await postToDatabase({ action: 'togglePiket', key, status: newVal });
+    } catch (err) {
+      toast('Gagal menyimpan piket ke Spreadsheet');
+    }
+  }
+  else if (a === 'qris') {
+    const q = $('#qr');
+    if (q) {
+      q.hidden = false;
+      toast('Silakan pindai kode QR untuk membayar.');
+    } else {
+      V = 'tagihan';
+      render();
+      $('#qr').hidden = false;
+    }
+  }
+  else if (a === 'paid') {
+    if (!U) return;
+    allUsers[U.username].paidStatus = 'Menunggu';
+    saveLocalCache();
+    render();
+    toast('Menyimpan konfirmasi...');
+    try {
+      await postToDatabase({ action: 'updatePayment', username: U.username, paidStatus: 'Menunggu' });
+      toast('Konfirmasi pembayaran terkirim ke pengelola.');
+    } catch (err) {
+      toast('Gagal memperbarui status pembayaran.');
+    }
+  }
+  else if (a === 'lunas') {
+    const targetUser = b.dataset.k;
+    const userObj = allUsers[targetUser];
+    if (!userObj) return;
+    const todayStr = new Intl.DateTimeFormat('id-ID', {day:'numeric', month:'long', year:'numeric'}).format(new Date());
+    const newHist = [{ m: 'November 2026', s: `Dikonfirmasi Pengelola · ${todayStr}` }, ...(userObj.hist || [])];
+    
+    allUsers[targetUser].paidStatus = 'Sudah dibayar';
+    allUsers[targetUser].hist = newHist;
+    saveLocalCache();
+    render();
+    toast('Menyimpan status lunas...');
+    try {
+      await postToDatabase({ action: 'updatePayment', username: targetUser, paidStatus: 'Sudah dibayar', hist: newHist });
+      toast('Pembayaran berhasil ditandai lunas.');
+    } catch (err) {
+      toast('Gagal menandai lunas ke Spreadsheet.');
+    }
+  }
+});
+
+// Event Listener Change (File & Select Status Laporan)
+document.addEventListener('change', async e => {
+  if (e.target.id === 'ph') {
+    const f = e.target.files[0], v = $('#pv');
+    if (f) {
+      v.src = URL.createObjectURL(f);
+      v.hidden = false;
+      $('#pn').textContent = f.name;
+    }
+  }
+  if (e.target.dataset.a === 'st') {
+    const ticketId = e.target.dataset.id;
+    const newStatus = e.target.value;
+    const idx = allTickets.findIndex(x => x.id === ticketId);
+    if (idx !== -1) allTickets[idx].st = newStatus;
+    saveLocalCache();
+    render();
+    toast('Memperbarui status laporan...');
+    try {
+      await postToDatabase({ action: 'updateTicketStatus', id: ticketId, st: newStatus });
+      toast('Status laporan berhasil disimpan');
+    } catch (err) {
+      toast('Gagal mengubah status laporan');
+    }
+  }
+});
+
+// Event Listener Submit Form (Login, Daftar, & Laporan Fasilitas)
+document.addEventListener('submit', async e => {
+  e.preventDefault();
+
+  // 1. Proses Login
+  if (e.target.id === 'lf') {
+    const username = $('#u').value.trim().toLowerCase();
+    const password = $('#p').value;
+    const account = allUsers[username];
+
+    if (account && account.pw === password && account.role === role) {
+      U = account;
+      V = null;
+      err = '';
+      try { sessionStorage.setItem('kh_active_user', username); } catch (x) {}
+      render();
+      toast(`Selamat datang kembali, ${account.first}!`);
+    } else {
+      err = 'Nama pengguna, kata sandi, atau peran tidak sesuai.';
+      $('#err').textContent = err;
+    }
+  }
+
+  // 2. Proses Daftar Akun Baru
+  else if (e.target.id === 'rf-auth') {
+    const fullName = $('#reg-name').value.trim();
+    const roomOrKos = $('#reg-room').value.trim();
+    const phone = $('#reg-phone').value.trim();
+    const username = $('#u').value.trim().toLowerCase().replace(/\s+/g, '');
+    const password = $('#p').value;
+
+    if (username.length < 3) {
+      err = 'Nama pengguna minimal 3 karakter.';
+      $('#err').textContent = err;
+      return;
+    }
+    if (password.length < 6) {
+      err = 'Kata sandi minimal 6 karakter.';
+      $('#err').textContent = err;
+      return;
+    }
+    if (allUsers[username]) {
+      err = 'Nama pengguna sudah terdaftar. Gunakan nama lain.';
+      $('#err').textContent = err;
+      return;
+    }
+
+    busy = true;
+    err = '';
+    render();
+
+    const firstName = fullName.split(' ')[0];
+    const subText = role === 'penghuni' ? `Penghuni · ${roomOrKos}` : `Pengelola · ${roomOrKos}`;
+    const newUserObj = {
+      username,
+      pw: password,
+      role,
+      name: fullName,
+      first: firstName,
+      room: roomOrKos,
+      phone,
+      sub: subText,
+      paidStatus: 'Belum bayar',
+      hist: [],
+      createdAt: Date.now()
+    };
+
+    try {
+      const res = await postToDatabase({ action: 'register', user: newUserObj });
+      if (res.status === 'error') {
+        busy = false;
+        err = res.message || 'Gagal mendaftar.';
+        render();
+        return;
+      }
+      allUsers[username] = newUserObj;
+      saveLocalCache();
+      U = newUserObj;
+      V = null;
+      busy = false;
+      try { sessionStorage.setItem('kh_active_user', username); } catch (x) {}
+      render();
+      toast('Pendaftaran berhasil! Akun siap digunakan.');
+    } catch (error) {
+      busy = false;
+      err = 'Gagal terhubung ke Google Spreadsheet. Periksa URL Apps Script.';
+      render();
+    }
+  }
+
+  // 3. Proses Kirim Laporan Kerusakan
+  else if (e.target.id === 'rf') {
+    if (!U) return;
+    busy = true;
+    render();
+
+    const fl = $('#ph').files[0];
+    const img = fl ? await shrink(fl) : null;
+    const fasilitas = $('#fa').value;
+    const deskripsi = $('#ds').value.trim();
+    const lokasi = $('#lo').value.trim();
+
+    const ic = {
+      'AC': '❄️',
+      'Listrik': '💡',
+      'Air / Keran': '🚿',
+      'Wi-Fi': '📶',
+      'Pintu / Kunci': '🔑'
+    }[fasilitas] || '🛠️';
+
+    const ticketId = 'KH-' + Math.floor(1000 + Math.random() * 9000);
+    const todayStr = new Intl.DateTimeFormat('id-ID', {day:'numeric', month:'long'}).format(new Date());
+
+    const newTicket = {
+      id: ticketId,
+      ic,
+      t: fasilitas + ': ' + deskripsi.slice(0, 70),
+      loc: lokasi,
+      who: U.username,
+      wn: U.name,
+      d: todayStr,
+      st: 'Dilaporkan',
+      img,
+      createdAt: Date.now()
+    };
+
+    try {
+      await postToDatabase({ action: 'addTicket', ticket: newTicket });
+      allTickets.unshift(newTicket);
+      saveLocalCache();
+      busy = false;
+      render();
+      toast('Laporan berhasil dikirim ke pengelola');
+    } catch (error) {
+      busy = false;
+      render();
+      toast('Gagal mengirim laporan ke Spreadsheet.');
+    }
+  }
+});
+
+// Mulai memuat aplikasi
+fetchDatabase();
+</script>
+</body>
+</html>
